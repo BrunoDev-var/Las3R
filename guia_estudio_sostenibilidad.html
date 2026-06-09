@@ -1,0 +1,1141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio - Sostenibilidad & Ley REP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #43A047;
+            --accent: #81C784;
+            --dark: #1B5E20;
+            --light: #E8F5E9;
+            --warning: #F9A825;
+            --danger: #E53935;
+            --text: #333;
+            --bg: #f0f4f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+        .hero h1 { font-size: 2.5rem; font-weight: 700; position: relative; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; margin-top: 0.5rem; position: relative; }
+        .badge {
+            display: inline-block;
+            background: var(--warning);
+            color: #333;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background: white;
+            padding: 0.5rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-tab:hover { background: var(--light); color: var(--primary); }
+        .nav-tab.active { background: var(--primary); color: white; }
+
+        /* Content Sections */
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+        .section { display: none; animation: fadeIn 0.5s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .card h3 { color: var(--dark); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+        .card h3 i { color: var(--secondary); }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+        .concept-card {
+            background: linear-gradient(135deg, #fff 0%, var(--light) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        .concept-card:hover { border-color: var(--accent); transform: scale(1.02); }
+        .concept-card h4 { color: var(--dark); margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .concept-card .tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Comparison Table */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .compare-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        .compare-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .compare-table tr:hover { background: var(--light); }
+        .compare-table tr:last-child td { border-bottom: none; }
+
+        /* 3R Section */
+        .r-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .r-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .r-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 5px;
+            transition: height 0.3s;
+        }
+        .r-card:hover::after { height: 8px; }
+        .r-card:hover { transform: translateY(-8px); }
+
+        .r-card.reducir::after { background: var(--danger); }
+        .r-card.reutilizar::after { background: var(--warning); }
+        .r-card.reciclar::after { background: var(--secondary); }
+
+        .r-icon {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+        .reducir .r-icon { background: var(--danger); }
+        .reutilizar .r-icon { background: var(--warning); }
+        .reciclar .r-icon { background: var(--secondary); }
+
+        .r-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .reducir h3 { color: var(--danger); }
+        .reutilizar h3 { color: #F57F17; }
+        .reciclar h3 { color: var(--primary); }
+
+        .example-list {
+            text-align: left;
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+        .example-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            list-style: none;
+        }
+        .example-list li::before {
+            content: '✓';
+            position: absolute;
+            left: -1.5rem;
+            font-weight: bold;
+        }
+        .reducir .example-list li::before { color: var(--danger); }
+        .reutilizar .example-list li::before { color: var(--warning); }
+        .reciclar .example-list li::before { color: var(--secondary); }
+
+        /* Quiz Section */
+        .quiz-container { max-width: 700px; margin: 0 auto; }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 0.8rem; }
+        .quiz-option {
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .quiz-option:hover { border-color: var(--primary); background: var(--light); }
+        .quiz-option.correct { border-color: var(--secondary); background: #E8F5E9; }
+        .quiz-option.wrong { border-color: var(--danger); background: #FFEBEE; }
+        .quiz-option.selected { pointer-events: none; }
+        .option-letter {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .quiz-option.correct .option-letter { background: var(--secondary); color: white; }
+        .quiz-option.wrong .option-letter { background: var(--danger); color: white; }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0 0.5rem;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+        }
+        .result-box.good { background: #E8F5E9; color: var(--dark); }
+        .result-box.bad { background: #FFEBEE; color: #B71C1C; }
+        .result-score { font-size: 3rem; font-weight: 700; }
+
+        /* Flashcards */
+        .flashcard-container { perspective: 1000px; margin: 2rem 0; }
+        .flashcard {
+            width: 100%;
+            min-height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            min-height: 200px;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        .flashcard-back {
+            background: white;
+            color: var(--text);
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary);
+        }
+        .flashcard-front h4 { font-size: 1.3rem; }
+        .flashcard-front .hint { opacity: 0.8; font-size: 0.9rem; margin-top: 1rem; }
+
+        .flashcard-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .flashcard-nav button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .flashcard-nav button:hover { background: var(--dark); }
+        .flashcard-counter {
+            text-align: center;
+            margin-top: 0.5rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Checklist */
+        .checklist { list-style: none; }
+        .checklist li {
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .checklist li:hover { border-color: var(--accent); }
+        .checklist li.checked { background: var(--light); opacity: 0.7; }
+        .checklist li.checked span { text-decoration: line-through; }
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .checklist li.checked .check-box { background: var(--primary); }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .nav-tab { padding: 0.6rem 1rem; font-size: 0.85rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .r-container { grid-template-columns: 1fr; }
+        }
+
+        /* Timer for study session */
+        .study-timer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .timer-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+        .timer-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        .timer-btn:hover { background: var(--dark); }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+            border-left: 4px solid var(--warning);
+            padding: 1rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1rem 0;
+        }
+        .highlight-box.danger {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+            border-left-color: var(--danger);
+        }
+        .highlight-box.info {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-left-color: #1976D2;
+        }
+
+        /* Law section specific */
+        .law-header {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .law-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .law-header .motto {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .product-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .product-item:hover { border-color: var(--accent); transform: translateX(5px); }
+        .product-num {
+            width: 36px; height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1><i class="fas fa-leaf"></i> Guía de Estudio</h1>
+        <p>Sostenibilidad, Las 3R y Ley REP (Ley 20.920)</p>
+        <span class="badge"><i class="fas fa-graduation-cap"></i> 2° Medio - Tecnología</span>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showSection('resumen')">
+            <i class="fas fa-book-open"></i> Resumen
+        </button>
+        <button class="nav-tab" onclick="showSection('conceptos')">
+            <i class="fas fa-lightbulb"></i> Conceptos Clave
+        </button>
+        <button class="nav-tab" onclick="showSection('tresR')">
+            <i class="fas fa-recycle"></i> Las 3R
+        </button>
+        <button class="nav-tab" onclick="showSection('leyREP')">
+            <i class="fas fa-balance-scale"></i> Ley REP
+        </button>
+        <button class="nav-tab" onclick="showSection('flashcards')">
+            <i class="fas fa-clone"></i> Flashcards
+        </button>
+        <button class="nav-tab" onclick="showSection('quiz')">
+            <i class="fas fa-question-circle"></i> Quiz
+        </button>
+    </div>
+
+    <div class="container">
+
+        <!-- RESUMEN SECTION -->
+        <div id="resumen" class="section active">
+            <div class="card">
+                <h3><i class="fas fa-star"></i> ¿Qué estudiar para la prueba?</h3>
+                <ul class="checklist" id="studyChecklist">
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Diferencia entre Sustentabilidad y Sostenibilidad</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Definición y ejemplos de Sustentabilidad</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Definición y ejemplos de Sostenibilidad</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Qué son las "Erres de la Ecología" (3R)</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Reducir: definición y ejemplos prácticos</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Reutilizar: definición y ejemplos prácticos</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Reciclar: definición, materiales reciclables y beneficios</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Ley REP (Ley 20.920): ¿De qué trata?</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Los "7 Fantásticos" (productos prioritarios)</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Principios de la Ley REP</span></li>
+                    <li onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><span>Otras leyes relacionadas (Plásticos de un solo uso, Chao Bolsas, Sanciones)</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> Datos Importantes de la Ley REP</h3>
+                <div class="highlight-box">
+                    <strong>Nombre completo:</strong> Ley de Responsabilidad Extendida del Productor (REP)<br>
+                    <strong>Número:</strong> Ley 20.920<br>
+                    <strong>Promulgación:</strong> 17 de mayo de 2016<br>
+                    <strong>Publicación:</strong> 01 de junio de 2016
+                </div>
+                <div class="highlight-box danger">
+                    <strong>Idea central:</strong> "El que contamina, paga"
+                </div>
+            </div>
+        </div>
+
+        <!-- CONCEPTOS SECTION -->
+        <div id="conceptos" class="section">
+            <div class="card-grid">
+                <div class="concept-card">
+                    <span class="tag">Concepto Fundamental</span>
+                    <h4><i class="fas fa-seedling"></i> Sustentabilidad</h4>
+                    <p><strong>Definición:</strong> Uso responsable de los recursos naturales para que <strong>no se agoten</strong>.</p>
+                    <p style="margin-top:0.8rem"><strong>En qué se enfoca:</strong> Agua, Bosques, Suelo, Fauna</p>
+                    <div class="highlight-box" style="margin-top:1rem">
+                        <em>"Cuidar la naturaleza para que siga existiendo"</em><br>
+                        <em>"Usar sin destruir la base que lo sustenta"</em>
+                    </div>
+                    <p style="margin-top:0.8rem"><strong>Ejemplos:</strong></p>
+                    <ul style="padding-left:1.2rem; margin-top:0.3rem">
+                        <li>Manejo sustentable de bosques: cortar árboles pero reforestar</li>
+                        <li>Uso sustentable del agua: sistemas de riego por goteo</li>
+                        <li>Pesca sustentable: respetar cuotas para no extinguir especies</li>
+                    </ul>
+                </div>
+
+                <div class="concept-card">
+                    <span class="tag">Concepto Fundamental</span>
+                    <h4><i class="fas fa-globe-americas"></i> Sostenibilidad</h4>
+                    <p><strong>Definición:</strong> Forma de desarrollo que <strong>equilibra</strong> Medio ambiente, Sociedad y Economía.</p>
+                    <p style="margin-top:0.8rem"><strong>En qué se enfoca:</strong> Calidad de vida, Inclusión, Desarrollo económico responsable</p>
+                    <div class="highlight-box" style="margin-top:1rem">
+                        <em>"Vivir bien hoy sin afectar el futuro"</em><br>
+                        <em>"Que algo pueda mantenerse en el tiempo de forma equilibrada en todos los ámbitos"</em>
+                    </div>
+                    <p style="margin-top:0.8rem"><strong>Ejemplos:</strong></p>
+                    <ul style="padding-left:1.2rem; margin-top:0.3rem">
+                        <li><strong>Escuela sostenible:</strong> Ambiental (recicla), Social (bienestar), Económico (gestiona recursos)</li>
+                        <li><strong>Ciudad sostenible:</strong> Transporte público eficiente, inclusión social, desarrollo sin contaminar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-not-equal"></i> Diferencia Clave: Sustentable vs Sostenible</h3>
+                <table class="compare-table">
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Sustentable</th>
+                        <th>Sostenible</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Enfoque</strong></td>
+                        <td>Solo preservación de recursos naturales</td>
+                        <td>Equilibrio entre ambiente, sociedad y economía</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dimensión</strong></td>
+                        <td>Ambiental únicamente</td>
+                        <td>Ambiental + Social + Económica</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Visión</strong></td>
+                        <td>Garantizar recursos para futuras generaciones</td>
+                        <td>Desarrollo humano pro-cuidado del ambiente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Idea clave</strong></td>
+                        <td>"Usar sin destruir"</td>
+                        <td>"Vivir bien hoy sin afectar el futuro"</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3R SECTION -->
+        <div id="tresR" class="section">
+            <div class="card">
+                <h3><i class="fas fa-recycle"></i> Las "Erres de la Ecología"</h3>
+                <p>Las <strong>3R</strong> son una propuesta sobre hábitos de consumo y estrategias para el manejo de residuos. Buscan ser más sustentables con el ambiente y reducir el volumen de basura generada.</p>
+                <p style="margin-top:0.5rem">Las más conocidas son: <strong>Reducir - Reutilizar - Reciclar</strong></p>
+            </div>
+
+            <div class="r-container">
+                <div class="r-card reducir">
+                    <div class="r-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>REDUCIR</h3>
+                    <p>Disminución de consumos de productos que generan efecto contaminante.</p>
+                    <ul class="example-list">
+                        <li>Evitar comprar objetos nuevos o de moda que terminarán en la basura</li>
+                        <li>Disminuir gasto de agua y energía</li>
+                        <li>Utilizar más la bicicleta</li>
+                        <li>Usar pilas recargables</li>
+                        <li>Apagar luces y desconectar aparatos eléctricos</li>
+                        <li>Utilizar envases retornables</li>
+                    </ul>
+                </div>
+
+                <div class="r-card reutilizar">
+                    <div class="r-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>REUTILIZAR</h3>
+                    <p>Volver a utilizar algo para la función que desempeñaba anteriormente o con otros fines. Darle máxima vida útil.</p>
+                    <ul class="example-list">
+                        <li>Imprimir papel por ambos lados</li>
+                        <li>Reutilizar ropa usada dándole nuevos toques o donándola</li>
+                        <li>Donar libros o reutilizar cuadernos del año anterior</li>
+                        <li>Reutilizar frascos o envases para guardar cosas</li>
+                    </ul>
+                </div>
+
+                <div class="r-card reciclar">
+                    <div class="r-icon"><i class="fas fa-redo"></i></div>
+                    <h3>RECICLAR</h3>
+                    <p>Convertir materiales de desecho en materia prima u otros productos para extender su vida útil y combatir la acumulación de desechos.</p>
+                    <p style="margin-top:1rem; font-weight:600; color: var(--primary)">Materiales reciclables:</p>
+                    <ul class="example-list">
+                        <li>Vidrio</li>
+                        <li>Plástico</li>
+                        <li>Cartón</li>
+                        <li>Madera</li>
+                        <li>Papel</li>
+                        <li>Metales (aluminio, cobre, fierro, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-check-double"></i> Beneficios de las 3R</h3>
+                <div class="card-grid">
+                    <div class="concept-card">
+                        <h4><i class="fas fa-mountain"></i> Ambientales</h4>
+                        <ul style="padding-left:1.2rem">
+                            <li>Disminución de residuos sólidos</li>
+                            <li>Incremento de la calidad del suelo</li>
+                            <li>Reducción de gases de efecto invernadero</li>
+                            <li>Mejora de la calidad del aire</li>
+                            <li>Estabilización del clima</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card">
+                        <h4><i class="fas fa-coins"></i> Económicos</h4>
+                        <ul style="padding-left:1.2rem">
+                            <li>Residuos vendidos a empresas recicladoras</li>
+                            <li>Ahorro en costos del hogar</li>
+                            <li>Creación de artículos de material reciclado (camas, sofás, lámparas)</li>
+                            <li>El reciclaje puede ser un negocio</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card">
+                        <h4><i class="fas fa-users"></i> Sociales</h4>
+                        <ul style="padding-left:1.2rem">
+                            <li>Creación de cultura de responsabilidad ambiental</li>
+                            <li>Formalización del trabajo de recicladores de base</li>
+                            <li>Mejores condiciones laborales para recicladores</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEY REP SECTION -->
+        <div id="leyREP" class="section">
+            <div class="law-header">
+                <h2><i class="fas fa-gavel"></i> Ley REP - Ley 20.920</h2>
+                <p>Ley de Responsabilidad Extendida del Productor</p>
+                <div class="motto">"El que contamina, paga"</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-info-circle"></i> ¿De qué trata?</h3>
+                <p>Obliga a las empresas que venden ciertos productos a <strong>hacerse cargo de la basura</strong> que esos productos generan. Antes, la empresa vendía algo y se olvidaba; ahora, tiene la responsabilidad de <strong>recolectar y reciclar</strong> lo que vendió.</p>
+                <div class="highlight-box info" style="margin-top:1rem">
+                    <strong>Promulgación:</strong> 17 de mayo de 2016 | <strong>Publicación:</strong> 01 de junio de 2016
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-list-ol"></i> Los "7 Fantásticos" (Productos Prioritarios)</h3>
+                <p>La ley se enfoca en los 7 productos que más contaminan o son más fáciles de reciclar:</p>
+                <div class="product-list">
+                    <div class="product-item">
+                        <div class="product-num">1</div>
+                        <div><strong>Aceites lubricantes</strong> (de autos)</div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-num">2</div>
+                        <div><strong>Pilas</strong></div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-num">3</div>
+                        <div><strong>Baterías</strong> (de autos y electrónicos)</div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-num">4</div>
+                        <div><strong>Neumáticos</strong></div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-num">5</div>
+                        <div><strong>Aparatos eléctricos</strong> (desde celular hasta refrigerador)</div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-num">6</div>
+                        <div><strong>Envases y Embalajes</strong> (plásticos, latas, cartón, vidrio)</div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-num">7</div>
+                        <div><strong>Textiles</strong> (ropa y telas)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-cogs"></i> ¿Cómo funciona en la vida real?</h3>
+                <div class="card-grid">
+                    <div class="concept-card">
+                        <h4><i class="fas fa-building"></i> Las Empresas</h4>
+                        <p>Se agrupan para poner camiones de reciclaje o puntos limpios cerca de tu casa.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4><i class="fas fa-user"></i> Nosotros (Ciudadanos)</h4>
+                        <p>Nuestra "tarea" es separar la basura (botellas con botellas, cartón con cartón) y entregarla donde corresponde.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4><i class="fas fa-truck"></i> El Camión del Reciclaje</h4>
+                        <p>En muchas comunas ya pasa un camión especial que solo se lleva lo reciclable, separado de la basura común.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-exclamation-triangle"></i> ¿Por qué es importante?</h3>
+                <ul class="checklist">
+                    <li style="pointer-events:none"><div class="check-box" style="background:var(--secondary);color:white"><i class="fas fa-check"></i></div><span><strong>Menos basura:</strong> Evita que las cosas terminen en vertederos o en el mar</span></li>
+                    <li style="pointer-events:none"><div class="check-box" style="background:var(--secondary);color:white"><i class="fas fa-check"></i></div><span><strong>Cuidado del planeta:</strong> Ahorramos energía y agua al fabricar cosas nuevas con materiales reciclados</span></li>
+                    <li style="pointer-events:none"><div class="check-box" style="background:var(--secondary);color:white"><i class="fas fa-check"></i></div><span><strong>Trabajo:</strong> Formaliza el trabajo de los recicladores de base, dándoles mejores condiciones</span></li>
+                </ul>
+                <div class="highlight-box" style="margin-top:1rem">
+                    <strong>En resumen:</strong> La ley busca que Chile pase de una economía donde <em>"compras, usas y botas"</em> a una donde <em>"compras, usas y lo que sobra se convierte en algo nuevo"</em>.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-balance-scale-right"></i> Principios de la Ley REP</h3>
+                <div class="product-list">
+                    <div class="product-item"><div class="product-num"><i class="fas fa-hand-holding-usd"></i></div><div><strong>"El que contamina paga"</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-chart-line"></i></div><div><strong>Gradualidad</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-users"></i></div><div><strong>Inclusión</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-layer-group"></i></div><div><strong>Jerarquía en el manejo de residuos</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-handshake"></i></div><div><strong>Libre competencia</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-comments"></i></div><div><strong>Participativo</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-shield-alt"></i></div><div><strong>Precautorio / Preventivo</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-user-check"></i></div><div><strong>Responsabilidad del generador</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-eye"></i></div><div><strong>Transparencia y publicidad</strong></div></div>
+                    <div class="product-item"><div class="product-num"><i class="fas fa-route"></i></div><div><strong>Trazabilidad</strong></div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-link"></i> Otras Leyes Relacionadas</h3>
+                <table class="compare-table">
+                    <tr>
+                        <th>Ley</th>
+                        <th>Número</th>
+                        <th>¿Qué hace?</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Ley de Plásticos de un Solo Uso</strong></td>
+                        <td>Ley 21.368</td>
+                        <td>Prohíbe la entrega de cubiertos, bombillas y envases de plumavit en locales de comida. Fomenta materiales reutilizables o compostables.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ley Chao Bolsas Plásticas</strong></td>
+                        <td>Ley 21.100</td>
+                        <td>Prohíbe la entrega de bolsas plásticas de comercio en todo el territorio nacional.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sanciones por Contaminación</strong></td>
+                        <td>Ley 21.123</td>
+                        <td>Sanciona el arrojar basura en playas, parques nacionales y áreas de conservación.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- FLASHCARDS SECTION -->
+        <div id="flashcards" class="section">
+            <div class="card">
+                <h3><i class="fas fa-clone"></i> Flashcards de Repaso</h3>
+                <p style="margin-bottom:1rem">Haz clic en la tarjeta para voltearla y ver la respuesta. Usa las flechas para navegar.</p>
+
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-face flashcard-front">
+                            <h4 id="fc-question">¿Qué es la Sustentabilidad?</h4>
+                            <span class="hint"><i class="fas fa-hand-pointer"></i> Toca para ver la respuesta</span>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <p id="fc-answer">Uso responsable de los recursos naturales para que no se agoten. Se enfoca en Agua, Bosques, Suelo y Fauna.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-nav">
+                    <button onclick="prevCard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+                    <button onclick="nextCard()">Siguiente <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="flashcard-counter" id="fc-counter">1 / 10</div>
+            </div>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div id="quiz" class="section">
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <span>Pregunta <span id="q-current">1</span> de <span id="q-total">10</span></span>
+                    <div class="progress-bar"><div class="progress-fill" id="q-progress" style="width:10%"></div></div>
+                    <span id="q-score">0 pts</span>
+                </div>
+
+                <div id="quiz-content">
+                    <div class="quiz-card">
+                        <div class="quiz-question" id="question-text">Cargando...</div>
+                        <div class="quiz-options" id="options-container"></div>
+                    </div>
+                </div>
+
+                <div id="quiz-result" style="display:none">
+                    <div class="quiz-card">
+                        <div class="result-box" id="result-box">
+                            <div class="result-score" id="final-score">0/10</div>
+                            <h3 id="result-message">¡Terminaste!</h3>
+                            <p id="result-detail"></p>
+                            <button class="nav-tab" style="margin-top:1rem" onclick="restartQuiz()">
+                                <i class="fas fa-redo"></i> Intentar de nuevo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Study Timer -->
+    <div class="study-timer">
+        <i class="fas fa-hourglass-half" style="color:var(--primary)"></i>
+        <div class="timer-display" id="timer">25:00</div>
+        <button class="timer-btn" id="timerBtn" onclick="toggleTimer()"><i class="fas fa-play"></i></button>
+        <button class="timer-btn" onclick="resetTimer()" style="background:#666"><i class="fas fa-undo"></i></button>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.closest('.nav-tab').classList.add('active');
+        }
+
+        // Checklist
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+        }
+
+        // Flashcards Data
+        const flashcards = [
+            { q: "¿Qué es la Sustentabilidad?", a: "Uso responsable de los recursos naturales para que no se agoten. Se enfoca en Agua, Bosques, Suelo y Fauna." },
+            { q: "¿Qué es la Sostenibilidad?", a: "Forma de desarrollo que equilibra Medio ambiente, Sociedad y Economía. Busca calidad de vida, inclusión y desarrollo económico responsable." },
+            { q: "¿Cuál es la diferencia clave entre Sustentable y Sostenible?", a: "Sustentable solo se enfoca en preservar recursos naturales. Sostenible además considera condiciones sociales, políticas y económicas." },
+            { q: "¿Qué significa REDUCIR?", a: "Disminución de consumos de productos contaminantes. Ej: usar bicicleta, apagar luces, envases retornables." },
+            { q: "¿Qué significa REUTILIZAR?", a: "Volver a usar algo para su función original u otros fines. Darle máxima vida útil al objeto." },
+            { q: "¿Qué significa RECICLAR?", a: "Convertir materiales de desecho en materia prima u otros productos para extender su vida útil." },
+            { q: "¿Cuáles son los 7 productos prioritarios de la Ley REP?", a: "1) Aceites lubricantes, 2) Pilas, 3) Baterías, 4) Neumáticos, 5) Aparatos eléctricos, 6) Envases y embalajes, 7) Textiles." },
+            { q: "¿Cuál es la idea central de la Ley REP?", a: "'El que contamina, paga'. Obliga a las empresas a hacerse cargo de la basura que sus productos generan." },
+            { q: "¿Qué prohíbe la Ley 21.368?", a: "Prohíbe la entrega de cubiertos, bombillas y envases de plumavit en locales de comida." },
+            { q: "¿Qué prohíbe la Ley Chao Bolsas (21.100)?", a: "Prohíbe la entrega de bolsas plásticas de comercio en todo el territorio nacional." }
+        ];
+
+        let currentCard = 0;
+        function updateCard() {
+            document.getElementById('fc-question').textContent = flashcards[currentCard].q;
+            document.getElementById('fc-answer').textContent = flashcards[currentCard].a;
+            document.getElementById('fc-counter').textContent = (currentCard + 1) + ' / ' + flashcards.length;
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+        function nextCard() {
+            currentCard = (currentCard + 1) % flashcards.length;
+            updateCard();
+        }
+        function prevCard() {
+            currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+            updateCard();
+        }
+        updateCard();
+
+        // Quiz Data
+        const questions = [
+            {
+                q: "¿En qué se enfoca principalmente la Sustentabilidad?",
+                options: ["En el equilibrio entre ambiente, sociedad y economía", "Solo en la preservación de recursos naturales", "En el desarrollo económico sin límites", "En la eliminación de residuos"],
+                correct: 1
+            },
+            {
+                q: "La Sostenibilidad equilibra tres dimensiones. ¿Cuáles son?",
+                options: ["Agua, Aire y Tierra", "Reducir, Reutilizar y Reciclar", "Medio ambiente, Sociedad y Economía", "Pasado, Presente y Futuro"],
+                correct: 2
+            },
+            {
+                q: "¿Cuál de estos es un ejemplo de REUTILIZAR?",
+                options: ["Separar botellas de plástico", "Imprimir papel por ambos lados", "Usar pilas recargables", "Apagar las luces al salir"],
+                correct: 1
+            },
+            {
+                q: "¿Qué significa REDUCIR en las 3R?",
+                options: ["Convertir desechos en nuevos productos", "Volver a usar objetos para otros fines", "Disminuir el consumo de productos contaminantes", "Donar ropa usada"],
+                correct: 2
+            },
+            {
+                q: "¿Cuál NO es un material reciclable según la guía?",
+                options: ["Vidrio", "Plástico", "Cartón", "Cerámica"],
+                correct: 3
+            },
+            {
+                q: "¿Cuál es el número de la Ley REP?",
+                options: ["Ley 21.368", "Ley 20.920", "Ley 21.100", "Ley 21.123"],
+                correct: 1
+            },
+            {
+                q: "¿Cuál es la idea central de la Ley REP?",
+                options: ["Prohibir todas las bolsas plásticas", "'El que contamina, paga'", "Fomentar el uso de autos eléctricos", "Crear más vertederos"],
+                correct: 1
+            },
+            {
+                q: "¿Cuál de estos NO es uno de los '7 Fantásticos' de la Ley REP?",
+                options: ["Pilas", "Neumáticos", "Papel higiénico", "Textiles"],
+                correct: 2
+            },
+            {
+                q: "¿Qué prohíbe la Ley 21.368?",
+                options: ["Bolsas plásticas en comercios", "Arrojar basura en playas", "Cubiertos y bombillas de un solo uso en locales de comida", "Neumáticos usados"],
+                correct: 2
+            },
+            {
+                q: "¿Qué beneficio social tiene el reciclaje según la guía?",
+                options: ["Aumenta la contaminación del aire", "Formaliza el trabajo de recicladores de base", "Disminuye la calidad del suelo", "Aumenta los vertederos"],
+                correct: 1
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQ];
+            document.getElementById('q-current').textContent = currentQ + 1;
+            document.getElementById('q-total').textContent = questions.length;
+            document.getElementById('q-progress').style.width = ((currentQ + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').textContent = q.q;
+
+            const opts = document.getElementById('options-container');
+            opts.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.innerHTML = `<div class="option-letter">${String.fromCharCode(65+i)}</div><span>${opt}</span>`;
+                div.onclick = () => selectOption(i, div);
+                opts.appendChild(div);
+            });
+        }
+
+        function selectOption(idx, el) {
+            if (answered) return;
+            answered = true;
+            const correct = questions[currentQ].correct;
+            const options = document.querySelectorAll('.quiz-option');
+
+            options.forEach((opt, i) => {
+                opt.classList.add('selected');
+                if (i === correct) opt.classList.add('correct');
+                else if (i === idx && i !== correct) opt.classList.add('wrong');
+            });
+
+            if (idx === correct) {
+                score++;
+                document.getElementById('q-score').textContent = score + ' pts';
+            }
+
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            document.getElementById('quiz-content').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'block';
+            document.getElementById('final-score').textContent = score + '/' + questions.length;
+
+            const pct = score / questions.length;
+            const box = document.getElementById('result-box');
+            const msg = document.getElementById('result-message');
+            const detail = document.getElementById('result-detail');
+
+            if (pct >= 0.8) {
+                box.className = 'result-box good';
+                msg.textContent = '¡Excelente! 🎉';
+                detail.textContent = 'Estás muy preparado para la prueba. ¡Sigue así!';
+            } else if (pct >= 0.5) {
+                box.className = 'result-box good';
+                msg.textContent = '¡Bien hecho! 👍';
+                detail.textContent = 'Vas por buen camino. Repasa los temas que te faltaron.';
+            } else {
+                box.className = 'result-box bad';
+                msg.textContent = 'Necesitas repasar más 📚';
+                detail.textContent = 'No te preocupes, revisa las flashcards y vuelve a intentarlo.';
+            }
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('q-score').textContent = '0 pts';
+            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('quiz-result').style.display = 'none';
+            loadQuestion();
+        }
+
+        loadQuestion();
+
+        // Timer
+        let timerInterval;
+        let timeLeft = 25 * 60;
+        let timerRunning = false;
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = m + ':' + s;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerBtn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                timerRunning = true;
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                timerInterval = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.innerHTML = '<i class="fas fa-play"></i>';
+                        alert('¡Tiempo de estudio terminado! Toma un descanso.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timeLeft = 25 * 60;
+            updateTimerDisplay();
+            document.getElementById('timerBtn').innerHTML = '<i class="fas fa-play"></i>';
+        }
+    </script>
+</body>
+</html>
